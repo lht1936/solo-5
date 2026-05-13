@@ -164,8 +164,8 @@ class NetworkManager: ObservableObject {
                 if name.hasPrefix("en") || name.hasPrefix("en0") || name.hasPrefix("awdl") {
                     var data = UnsafeMutableRawPointer(interface.ifa_data)?.assumingMemoryBound(to: if_data.self).pointee
                     if let data = data {
-                        bytesIn += data.ifi_ibytes
-                        bytesOut += data.ifi_obytes
+                        bytesIn += UInt64(data.ifi_ibytes)
+                        bytesOut += UInt64(data.ifi_obytes)
                     }
                 }
             }

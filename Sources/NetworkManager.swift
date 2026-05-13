@@ -65,8 +65,10 @@ class NetworkManager: ObservableObject {
                     if let previous = self.previousStats[pid] {
                         let timeInterval = now.timeIntervalSince(previous.timestamp)
                         if timeInterval > 0 {
-                            downloadRate = max(0, Double(bytesIn - previous.bytesIn) / timeInterval)
-                            uploadRate = max(0, Double(bytesOut - previous.bytesOut) / timeInterval)
+                            let bytesInDiff = bytesIn > previous.bytesIn ? bytesIn - previous.bytesIn : 0
+                            let bytesOutDiff = bytesOut > previous.bytesOut ? bytesOut - previous.bytesOut : 0
+                            downloadRate = Double(bytesInDiff) / timeInterval
+                            uploadRate = Double(bytesOutDiff) / timeInterval
                         }
                     }
                     

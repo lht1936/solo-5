@@ -19,8 +19,8 @@ struct ContentView: View {
                 }
                 .tag(1)
         }
-        .padding()
-        .background(Color(NSColor.windowBackgroundColor))
+        .frame(minWidth: 800, minHeight: 600)
+        .background(Color(NSColor.controlBackgroundColor))
     }
 }
 
@@ -126,7 +126,6 @@ struct FileItemRow: View {
         .padding(.vertical, 8)
         .padding(.horizontal, 4)
         .contentShape(Rectangle())
-        .hoverEffect(.highlight)
     }
 }
 

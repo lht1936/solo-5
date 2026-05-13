@@ -1,3 +1,0 @@
-PRODUCT_BUNDLE_IDENTIFIER = com.example.DiskAndNetworkManager
-PRODUCT_NAME = DiskAndNetworkManager
-MACOSX_DEPLOYMENT_TARGET = 14.0
